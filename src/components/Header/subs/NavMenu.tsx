@@ -9,7 +9,7 @@ const navLinkClasses = `
 `;
 
 export const NavMenu = () => {
-	const navItems = ["Nyheter", "Topplistan", "Rea", "Kampanjer"];
+	const navItems = ["Nyheter", "Dam", "Herr", "Rea"];
 	return (
 		<nav>
 			<ul className="flex flex-col space-y-0.5 sm:flex-row sm:space-x-4 sm:p-3 sm:pl-0">

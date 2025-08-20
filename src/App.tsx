@@ -11,6 +11,7 @@ import { SearchPage } from "./views/SearchPage";
 import { AdminProductListPage } from "./views/AdminPages/ProductListPage";
 import { AdminNewProductPage } from "./views/AdminPages/NewProductPage";
 import { FavoritesPage } from "./views/FavoritesPage";
+import { LoginPage } from "./views/LoginPage";
 
 const ConditionalHero = () => {
 	const location = useLocation();
@@ -35,6 +36,7 @@ export const App = () => {
 					<Route path="/products/:name" element={<ProductDetailsPage />} />
 					<Route path="favorites" element={<FavoritesPage />} />
 					<Route path="basket" element={<BasketPage />} />
+					<Route path="login" element={<LoginPage />} />
 					<Route path="checkout" element={<CheckoutPage />} />
 					<Route path="search" element={<SearchPage />} />
 					<Route path="admin/products" element={<AdminProductListPage />} />
