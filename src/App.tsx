@@ -12,6 +12,7 @@ import { AdminProductListPage } from "./views/AdminPages/ProductListPage";
 import { AdminNewProductPage } from "./views/AdminPages/NewProductPage";
 import { FavoritesPage } from "./views/FavoritesPage";
 import { LoginPage } from "./views/LoginPage";
+import { AuthProvider } from "./hooks/authContext";
 
 const ConditionalHero = () => {
 	const location = useLocation();
@@ -27,22 +28,24 @@ export const App = () => {
 	return (
 		<div className={`App ${isAdminRoute ? "p-0" : "p-4"}`}>
 			<BrowserRouter>
-				{!isAdminRoute && <Header />}
-				{!isAdminRoute && <ConditionalHero />}
-				{/* Multilayered check or whatever, who cares lmao */}
-				<Routes>
-					<Route path="/" element={<Landingpage />} />
+				<AuthProvider>
+					{!isAdminRoute && <Header />}
+					{!isAdminRoute && <ConditionalHero />}
+					{/* Multilayered check or whatever, who cares lmao */}
+					<Routes>
+						<Route path="/" element={<Landingpage />} />
 
-					<Route path="/products/:name" element={<ProductDetailsPage />} />
-					<Route path="favorites" element={<FavoritesPage />} />
-					<Route path="basket" element={<BasketPage />} />
-					<Route path="login" element={<LoginPage />} />
-					<Route path="checkout" element={<CheckoutPage />} />
-					<Route path="search" element={<SearchPage />} />
-					<Route path="admin/products" element={<AdminProductListPage />} />
-					<Route path="admin/products/new" element={<AdminNewProductPage />} />
-				</Routes>
-				{!isAdminRoute && <Footer />}
+						<Route path="/products/:name" element={<ProductDetailsPage />} />
+						<Route path="favorites" element={<FavoritesPage />} />
+						<Route path="basket" element={<BasketPage />} />
+						<Route path="login" element={<LoginPage />} />
+						<Route path="checkout" element={<CheckoutPage />} />
+						<Route path="search" element={<SearchPage />} />
+						<Route path="admin/products" element={<AdminProductListPage />} />
+						<Route path="admin/products/new" element={<AdminNewProductPage />} />
+					</Routes>
+					{!isAdminRoute && <Footer />}
+				</AuthProvider>
 			</BrowserRouter>
 		</div>
 	);
