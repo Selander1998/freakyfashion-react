@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useState, useEffect } from "react";
 
+const apiUrl = import.meta.env.VITE_API_URL;
 interface User {
 	id: number;
 	email: string;
@@ -22,7 +23,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 	useEffect(() => {
 		const token = localStorage.getItem("token");
 		if (token) {
-			fetch("/api/auth/me", {
+			fetch(`${apiUrl}/api/auth/user`, {
 				headers: { Authorization: `Bearer ${token}` },
 			})
 				.then((res) => res.json())
@@ -38,22 +39,24 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
 	const login = async (email: string, password: string): Promise<boolean> => {
 		try {
-			const response = await fetch("/api/auth/login", {
+			const response = await fetch(`${apiUrl}/api/auth/login`, {
 				method: "POST",
 				headers: { "Content-Type": "application/json" },
 				body: JSON.stringify({ email, password }),
 			});
 
-			const data = await response.json();
-
 			if (response.ok) {
+				const data = await response.json();
 				localStorage.setItem("token", data.token);
 				setUser(data.user);
 				return true;
+			} else {
+				console.error("Login failed:", response.status, response.statusText);
+				return false;
 			}
-			return false;
 		} catch (error) {
-			return error instanceof Error ? false : false;
+			console.error("Login error:", error);
+			return false;
 		}
 	};
 
