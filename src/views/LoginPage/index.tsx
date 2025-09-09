@@ -4,13 +4,15 @@ import { useAuth } from "../../hooks/index";
 export const LoginPage = () => {
 	const [email, setEmail] = useState("");
 	const [password, setPassword] = useState("");
-	const { login } = useAuth();
+	const { login, logout } = useAuth();
 
 	const handleSubmit = async (e: React.FormEvent) => {
 		e.preventDefault();
 		const success = await login(email, password);
 		if (!success) {
 			alert("Login failed");
+		} else {
+			alert(`Logged in as ${localStorage.getItem("token")}`);
 		}
 	};
 
@@ -46,6 +48,19 @@ export const LoginPage = () => {
 						Logga in
 					</button>
 				</div>
+			</div>
+			<div>
+				<button
+					onClick={logout}
+					className="x-3 py-1 border border-gray-400 bg-white text-sm text-gray-800 hover:bg-gray-50">
+					Logga ut
+				</button>
+
+				<button
+					onClick={() => alert(localStorage.getItem("token"))}
+					className="x-3 py-1 border border-gray-400 bg-white text-sm text-gray-800 hover:bg-gray-50">
+					Token
+				</button>
 			</div>
 		</div>
 	);

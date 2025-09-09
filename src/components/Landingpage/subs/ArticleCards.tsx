@@ -31,11 +31,9 @@ const Card = ({ name, price, imageUrl, brand, createdAt }: CardProps) => {
 					Nyhet
 				</p>
 			)}
-
 			<a href={`/products/${name}`}>
 				<img src={imageUrl} alt={name} className="w-full h-auto object-cover" />
 			</a>
-
 			<div className="flex flex-col justify-between flex-1 mt-4">
 				<div className="flex justify-between items-center">
 					<h3 className="text-sm font-medium">{name}</h3>
@@ -43,7 +41,7 @@ const Card = ({ name, price, imageUrl, brand, createdAt }: CardProps) => {
 				</div>
 				<span className="text-sm text-gray-600 mt-1">{brand}</span>
 			</div>
-
+			// TODO: Implement favorite functionality
 			<button className="absolute bottom-22 right-8">
 				<FontAwesomeIcon icon={faHeart} className="text-2xl text-black" />
 			</button>

@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { BasketList } from "../ListManager";
 
 export const CheckoutPage = () => {
@@ -32,7 +33,9 @@ export const CheckoutPage = () => {
 				<label>Jag vill ta emot nyhetsbrev</label>
 			</div>
 			<div className="flex justify-center gap-3 pt-6">
-				<button className="border-2 text-2xl pt-2 pb-2 pr-8 pl-8 cursor-pointer">Köp</button>
+				<Link to="/order">
+					<button className="border-2 text-2xl pt-2 pb-2 pr-8 pl-8 cursor-pointer">Köp</button>
+				</Link>
 			</div>
 		</div>
 	);
