@@ -4,6 +4,7 @@ const apiUrl = import.meta.env.VITE_API_URL;
 interface User {
 	id: number;
 	email: string;
+	admin: boolean;
 }
 
 interface AuthContextType {
