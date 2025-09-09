@@ -63,7 +63,7 @@ export const NavMenu = () => {
 
 	return (
 		<nav>
-			<ul className="flex flex-col space-y-0.5 sm:flex-col sm:space-x-4 sm:p-3 sm:pl-0">
+			<ul className="flex flex-col space-y-0.5 sm:flex-row sm:space-x-4 sm:p-3 sm:pl-0">
 				{navItems.map((item, index) => (
 					<li key={item.id || index}>
 						<a
