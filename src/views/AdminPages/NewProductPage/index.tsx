@@ -1,16 +1,53 @@
 const apiUrl = import.meta.env.VITE_API_URL;
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 export const AdminNewProductPage = () => {
 	const navigate = useNavigate();
+	const [imageFile, setImageFile] = useState<File | null>(null);
+	const [imagePreview, setImagePreview] = useState<string>("");
+	const [isUploading, setIsUploading] = useState(false);
+
+	const handleImageChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+		const file = event.target.files?.[0];
+		if (file) {
+			setImageFile(file);
+			// Create preview URL
+			const previewUrl = URL.createObjectURL(file);
+			setImagePreview(previewUrl);
+		}
+	};
+
+	const uploadImage = async (file: File): Promise<string> => {
+		const formData = new FormData();
+		formData.append("image", file);
+
+		const response = await fetch(`${apiUrl}/api/upload-image`, {
+			method: "POST",
+			body: formData,
+		});
+
+		if (!response.ok) {
+			const errorData = await response.json();
+			throw new Error(errorData.error || "Failed to upload image");
+		}
+
+		const data = await response.json();
+		return data.imageUrl; // Should return something like "/images/products/filename.jpg"
+	};
 
 	const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
 		event.preventDefault();
+		setIsUploading(true);
+
+		let imageUrl = "";
+		if (imageFile) {
+			imageUrl = await uploadImage(imageFile);
+		}
 
 		const formData = new FormData(event.target as HTMLFormElement);
-
 		const productName = formData.get("name");
-		// Create slug from product name using regex i found on stacjoverflow
+		// Create slug from product name using regex i found on stackoverflow
 		// https://stackoverflow.com/questions/1053902/how-to-convert-a-title-to-a-url-slug-in-jquery
 		const slug =
 			typeof productName === "string"
@@ -25,7 +62,7 @@ export const AdminNewProductPage = () => {
 			name: productName,
 			slug: slug,
 			description: formData.get("description"),
-			imageUrl: formData.get("image"),
+			imageUrl: imageUrl,
 			brand: formData.get("brand"),
 			sku: formData.get("sku"),
 			price: parseFloat((formData.get("price") as string) || "0"),
@@ -47,6 +84,8 @@ export const AdminNewProductPage = () => {
 			navigate("/admin/products");
 		} catch (error) {
 			console.error("Error creating product:", error);
+		} finally {
+			setIsUploading(false);
 		}
 	};
 
@@ -83,13 +122,23 @@ export const AdminNewProductPage = () => {
 						</div>
 
 						<div className="flex flex-col gap-1">
-							<span>Bild-URL</span>
+							<span>Produktbild</span>
 							<input
 								className="max-w-[50%] p-0.5 border rounded"
-								name="image"
-								type="text"
+								type="file"
+								accept="image/*"
+								onChange={handleImageChange}
 								required
 							/>
+							{imagePreview && (
+								<div className="mt-2">
+									<img
+										src={imagePreview}
+										alt="Preview"
+										className="max-w-[200px] max-h-[200px] object-contain border rounded"
+									/>
+								</div>
+							)}
 						</div>
 
 						<div className="flex flex-col gap-1">
@@ -120,10 +169,15 @@ export const AdminNewProductPage = () => {
 							<input className="w-2/5 p-0.5 border rounded" name="publishingDate" type="date" />
 						</div>
 
+						<div className="flex flex-col gap-1">
+							<span>Kategori</span>
+						</div>
+
 						<button
 							className="mt-2 py-2 px-4 border border-black rounded-lg shadow-sm w-[120px] justify-center hover:bg-gray-100 disabled:opacity-50 disabled:cursor-not-allowed"
-							type="submit">
-							Lägg till
+							type="submit"
+							disabled={isUploading}>
+							{isUploading ? "Laddar upp..." : "Lägg till"}
 						</button>
 					</form>
 				</div>
