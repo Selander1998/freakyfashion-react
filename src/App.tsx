@@ -17,7 +17,6 @@ import { LoginPage } from "./views/LoginPage";
 import { AuthProvider } from "./hooks/authContext";
 import { OrderPage } from "./views/OrderPage";
 import { NewsPage } from "./views/NewsPage";
-//import { CategoryPage } from "./views/CategoriesPage";
 import { RegisterPage } from "./views/RegisterPage";
 
 interface ProtectedAdminRouteProps {
@@ -32,10 +31,10 @@ const ProtectedAdminRoute = ({ children }: ProtectedAdminRouteProps) => {
 	}
 
 	if (!user || !user.admin) {
-		return <Navigate to="/login" />;
+		return <Navigate to="/login" replace />;
 	}
 
-	return children;
+	return <>{children}</>;
 };
 
 const ConditionalHero = () => {
@@ -56,48 +55,54 @@ const ConditionalHero = () => {
 	return match ? null : <Hero />;
 };
 
-export const App = () => {
+const AppContent = () => {
+	const location = useLocation();
 	const isAdminRoute = location.pathname.startsWith("/admin");
 
 	return (
 		<div className={`App ${isAdminRoute ? "p-0" : "p-4"}`}>
-			<BrowserRouter>
-				<AuthProvider>
-					{!isAdminRoute && <Header />}
-					{!isAdminRoute && <ConditionalHero />}
-					{/* Multilayered check or whatever, who cares lmao */}
-					<Routes>
-						<Route path="/" element={<Landingpage />} />
-						<Route path="/products/:name" element={<ProductDetailsPage />} />
-						<Route path="news" element={<NewsPage />} />
-						<Route path="favorites" element={<FavoritesPage />} />
-						<Route path="basket" element={<BasketPage />} />
-						<Route path="register" element={<RegisterPage />} />
-						<Route path="login" element={<LoginPage />} />
-						<Route path="checkout" element={<CheckoutPage />} />
-						<Route path="order" element={<OrderPage />} />
-						<Route path="search" element={<SearchPage />} />
+			{!isAdminRoute && <Header />}
+			{!isAdminRoute && <ConditionalHero />}
+			<Routes>
+				<Route path="/" element={<Landingpage />} />
+				<Route path="/products/:name" element={<ProductDetailsPage />} />
+				<Route path="news" element={<NewsPage />} />
+				<Route path="favorites" element={<FavoritesPage />} />
+				<Route path="basket" element={<BasketPage />} />
+				<Route path="register" element={<RegisterPage />} />
+				<Route path="login" element={<LoginPage />} />
+				<Route path="checkout" element={<CheckoutPage />} />
+				<Route path="order" element={<OrderPage />} />
+				<Route path="search" element={<SearchPage />} />
 
-						<Route
-							path="admin/products"
-							element={
-								<ProtectedAdminRoute>
-									<AdminProductListPage />
-								</ProtectedAdminRoute>
-							}
-						/>
-						<Route
-							path="admin/products/new"
-							element={
-								<ProtectedAdminRoute>
-									<AdminNewProductPage />
-								</ProtectedAdminRoute>
-							}
-						/>
-					</Routes>
-					{!isAdminRoute && <Footer />}
-				</AuthProvider>
-			</BrowserRouter>
+				<Route
+					path="admin/products"
+					element={
+						<ProtectedAdminRoute>
+							<AdminProductListPage />
+						</ProtectedAdminRoute>
+					}
+				/>
+				<Route
+					path="admin/products/new"
+					element={
+						<ProtectedAdminRoute>
+							<AdminNewProductPage />
+						</ProtectedAdminRoute>
+					}
+				/>
+			</Routes>
+			{!isAdminRoute && <Footer />}
 		</div>
+	);
+};
+
+export const App = () => {
+	return (
+		<BrowserRouter>
+			<AuthProvider>
+				<AppContent />
+			</AuthProvider>
+		</BrowserRouter>
 	);
 };
