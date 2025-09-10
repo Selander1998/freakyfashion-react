@@ -1,5 +1,5 @@
 import "./App.css";
-import { BrowserRouter, Routes, Route, useLocation, Navigate, Link } from "react-router-dom";
+import { BrowserRouter, Routes, Route, useLocation, Navigate } from "react-router-dom";
 import { ReactNode } from "react";
 import { useAuth } from "./hooks/authContext";
 import { Header } from "./components/Header";
@@ -25,10 +25,13 @@ interface ProtectedAdminRouteProps {
 }
 
 const ProtectedAdminRoute = ({ children }: ProtectedAdminRouteProps) => {
-	const { user } = useAuth();
+	const { user, isLoading } = useAuth();
+
+	if (isLoading) {
+		return <div>Loading...</div>;
+	}
 
 	if (!user || !user.admin) {
-		console.log("Not admin, redirecting to login");
 		return <Navigate to="/login" />;
 	}
 
