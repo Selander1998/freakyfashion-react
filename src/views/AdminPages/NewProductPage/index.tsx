@@ -22,7 +22,7 @@ export const AdminNewProductPage = () => {
 		const formData = new FormData();
 		formData.append("image", file);
 
-		const response = await fetch(`${apiUrl}/api/upload-image`, {
+		const response = await fetch(`${apiUrl}/api/uploadImage`, {
 			method: "POST",
 			body: formData,
 		});
