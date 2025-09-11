@@ -31,7 +31,7 @@ export const AdminNewProductPage = () => {
 		const formData = new FormData();
 		formData.append("image", file);
 
-		const response = await fetch(`${apiUrl}/api/uploadImage`, {
+		const response = await fetch(`${apiUrl}/api/uploadImage?type=products`, {
 			method: "POST",
 			body: formData,
 		});
@@ -42,7 +42,7 @@ export const AdminNewProductPage = () => {
 		}
 
 		const data = await response.json();
-		return data.imageUrl; // Should return something like "/images/products/filename.jpg"
+		return data.imageUrl; // Should return something like "/images/categories/filename.jpg"
 	};
 
 	const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {

@@ -23,7 +23,7 @@ export const AdminNewCategoryPage = () => {
 		const formData = new FormData();
 		formData.append("image", file);
 
-		const response = await fetch(`${apiUrl}/api/uploadImage`, {
+		const response = await fetch(`${apiUrl}/api/uploadImage?type=categories`, {
 			method: "POST",
 			body: formData,
 		});
