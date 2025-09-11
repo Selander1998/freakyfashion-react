@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Category, useCategories } from "../../../hooks/useCategories";
+import { Sidebar } from "../sidebar";
 
 const apiUrl = import.meta.env.VITE_API_URL;
 
@@ -101,7 +102,7 @@ export const AdminNewProductPage = () => {
 		<div className="grid grid-cols-[1fr_3fr] grid-rows-[4.5dvh_92.5dvh] h-screen">
 			<div className="col-span-2 bg-black text-white text-2xl p-2">Administration</div>
 
-			<div className="text-2xl font-bold bg-gray-300 pl-6 pt-4 h-full border-r-2">Produkter</div>
+			<Sidebar />
 
 			<main className="flex flex-col p-4 gap-4 overflow-y-auto">
 				<div className="flex flex-col gap-2">

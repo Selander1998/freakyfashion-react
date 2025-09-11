@@ -19,6 +19,7 @@ import { OrderPage } from "./views/OrderPage";
 import { NewsPage } from "./views/NewsPage";
 import { RegisterPage } from "./views/RegisterPage";
 import { AdminCategoriesListPage } from "./views/AdminPages/CategoriesListPage";
+import { AdminNewCategoryPage } from "./views/AdminPages/NewCategoryPage";
 
 interface ProtectedAdminRouteProps {
 	children: ReactNode;
@@ -97,6 +98,14 @@ const AppContent = () => {
 					element={
 						<ProtectedAdminRoute>
 							<AdminCategoriesListPage />
+						</ProtectedAdminRoute>
+					}
+				/>
+				<Route
+					path="admin/categories/new"
+					element={
+						<ProtectedAdminRoute>
+							<AdminNewCategoryPage />
 						</ProtectedAdminRoute>
 					}
 				/>

@@ -57,7 +57,7 @@ export const AdminCategoriesListPage = () => {
 			<main className="flex flex-col p-4 gap-4">
 				<div className="flex justify-between items-center preamble">
 					<h3 className="text-xl font-semibold">Kategorier</h3>
-					<Link to="/admin/products/new">
+					<Link to="/admin/categories/new">
 						<button className="p-2 rounded-lg shadow-2xs border-2 shadow-black cursor-pointer">
 							Ny kategori
 						</button>
