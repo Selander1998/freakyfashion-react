@@ -18,6 +18,7 @@ import { AuthProvider } from "./hooks/authContext";
 import { OrderPage } from "./views/OrderPage";
 import { NewsPage } from "./views/NewsPage";
 import { RegisterPage } from "./views/RegisterPage";
+import { AdminCategoriesListPage } from "./views/AdminPages/CategoriesListPage";
 
 interface ProtectedAdminRouteProps {
 	children: ReactNode;
@@ -88,6 +89,14 @@ const AppContent = () => {
 					element={
 						<ProtectedAdminRoute>
 							<AdminNewProductPage />
+						</ProtectedAdminRoute>
+					}
+				/>
+				<Route
+					path="admin/categories"
+					element={
+						<ProtectedAdminRoute>
+							<AdminCategoriesListPage />
 						</ProtectedAdminRoute>
 					}
 				/>
