@@ -1,12 +1,20 @@
-const apiUrl = import.meta.env.VITE_API_URL;
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { Category, useCategories } from "../../../hooks/useCategories";
+
+const apiUrl = import.meta.env.VITE_API_URL;
 
 export const AdminNewProductPage = () => {
 	const navigate = useNavigate();
 	const [imageFile, setImageFile] = useState<File | null>(null);
 	const [imagePreview, setImagePreview] = useState<string>("");
 	const [isUploading, setIsUploading] = useState(false);
+
+	const { categories, error, loading } = useCategories();
+
+	if (loading || error) {
+		return <p>Loading categories...</p>;
+	}
 
 	const handleImageChange = (event: React.ChangeEvent<HTMLInputElement>) => {
 		const file = event.target.files?.[0];
@@ -40,9 +48,10 @@ export const AdminNewProductPage = () => {
 		event.preventDefault();
 		setIsUploading(true);
 
-		let imageUrl = "";
 		if (imageFile) {
-			imageUrl = await uploadImage(imageFile);
+			await uploadImage(imageFile);
+		} else {
+			alert("No image file selected");
 		}
 
 		const formData = new FormData(event.target as HTMLFormElement);
@@ -62,7 +71,6 @@ export const AdminNewProductPage = () => {
 			name: productName,
 			slug: slug,
 			description: formData.get("description"),
-			imageUrl: imageUrl,
 			brand: formData.get("brand"),
 			sku: formData.get("sku"),
 			price: parseFloat((formData.get("price") as string) || "0"),
@@ -171,6 +179,14 @@ export const AdminNewProductPage = () => {
 
 						<div className="flex flex-col gap-1">
 							<span>Kategori</span>
+							<select className="border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+								<option value="">Välj kategori</option>
+								{categories.map((category: Category) => (
+									<option key={category.id} value={category.name}>
+										{category.label}
+									</option>
+								))}
+							</select>
 						</div>
 
 						<button

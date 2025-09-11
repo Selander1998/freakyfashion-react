@@ -2,10 +2,12 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faHeart } from "@fortawesome/free-solid-svg-icons";
 import { useArticles } from "../../../hooks/useArticles";
 
+const apiUrl = import.meta.env.VITE_API_URL;
+
 type CardProps = {
 	name: string;
 	price: number;
-	imageUrl: string;
+	slug: string;
 	brand: string;
 	createdAt: Date;
 };
@@ -21,8 +23,10 @@ const isItemHidden = (createdAt: Date) => {
 	return createdAt.getTime() > now.getTime();
 };
 
-const Card = ({ name, price, imageUrl, brand, createdAt }: CardProps) => {
+const Card = ({ name, price, slug, brand, createdAt }: CardProps) => {
 	if (isItemHidden(createdAt)) return null;
+
+	const imageSrc = `${apiUrl}/public/images/products/product-${slug}`;
 
 	return (
 		<div className="relative flex flex-col p-1">
@@ -32,7 +36,8 @@ const Card = ({ name, price, imageUrl, brand, createdAt }: CardProps) => {
 				</p>
 			)}
 			<a href={`/products/${name}`}>
-				<img src={imageUrl} alt={name} className="w-full h-auto object-cover" />
+				<img src={imageSrc} alt={name} className="w-screen h-[500px] object-cover" />{" "}
+				{/* Image scaling here is absolute chaos xdd lmao */}
 			</a>
 			<div className="flex flex-col justify-between flex-1 mt-4">
 				<div className="flex justify-between items-center">
@@ -41,7 +46,7 @@ const Card = ({ name, price, imageUrl, brand, createdAt }: CardProps) => {
 				</div>
 				<span className="text-sm text-gray-600 mt-1">{brand}</span>
 			</div>
-			// TODO: Implement favorite functionality
+			{/*TODO: Implement favorite functionality */}
 			<button className="absolute bottom-22 right-8">
 				<FontAwesomeIcon icon={faHeart} className="text-2xl text-black" />
 			</button>
@@ -60,7 +65,7 @@ export const ArticleCards = () => {
 						key={article.id}
 						name={article.name}
 						price={article.price}
-						imageUrl={article.imageUrl}
+						slug={article.slug}
 						brand={article.brand}
 						createdAt={new Date(article.createdAt)}
 					/>
