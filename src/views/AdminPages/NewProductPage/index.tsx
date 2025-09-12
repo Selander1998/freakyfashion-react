@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Category, useCategories } from "../../../hooks/useCategories";
 import { Sidebar } from "../sidebar";
+import { generateSlug } from "../slug";
 
 const apiUrl = import.meta.env.VITE_API_URL;
 
@@ -47,17 +48,7 @@ export const AdminNewProductPage = () => {
 
 		const formData = new FormData(event.target as HTMLFormElement);
 		const productName = formData.get("name");
-		// Create slug from product name using regex i found on stackoverflow
-		// https://stackoverflow.com/questions/1053902/how-to-convert-a-title-to-a-url-slug-in-jquery
-		const slug =
-			typeof productName === "string"
-				? productName
-						.toLowerCase()
-						.replace(/[^\w\s-]/g, "")
-						.replace(/\s+/g, "-")
-						.replace(/-+/g, "-")
-				: "";
-
+		const slug = generateSlug(productName as string);
 		const product = {
 			name: productName,
 			slug: slug,

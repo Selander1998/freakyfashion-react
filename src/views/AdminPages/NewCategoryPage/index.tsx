@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Sidebar } from "../sidebar";
+import { generateSlug } from "../slug";
 
 const apiUrl = import.meta.env.VITE_API_URL;
 
@@ -40,18 +41,7 @@ export const AdminNewCategoryPage = () => {
 
 		const formData = new FormData(event.target as HTMLFormElement);
 		const categoryName = formData.get("name");
-
-		// Create slug from category name using regex i found on stackoverflow
-		// https://stackoverflow.com/questions/1053902/how-to-convert-a-title-to-a-url-slug-in-jquery
-		const slug =
-			typeof categoryName === "string"
-				? categoryName
-						.toLowerCase()
-						.replace(/[^\w\s-]/g, "")
-						.replace(/\s+/g, "-")
-						.replace(/-+/g, "-")
-				: "";
-
+		const slug = generateSlug(categoryName as string);
 		const category = {
 			name: slug,
 			label: categoryName,
