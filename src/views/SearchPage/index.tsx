@@ -16,8 +16,11 @@ const Card = ({ name, price, slug, brand }: CardProps) => {
 	return (
 		<div className="relative flex flex-col p-1">
 			<a href={`/products/${name}`}>
-				<img src={slug} alt={name} className="w-full h-auto object-cover" />
-				{/* TODO: Fetch actual image form API */}
+				<img
+					src={`${apiUrl}/images/products/${slug}.png`}
+					alt={name}
+					className="w-full h-auto object-cover"
+				/>
 			</a>
 
 			<div className="flex flex-col justify-between flex-1 mt-4">

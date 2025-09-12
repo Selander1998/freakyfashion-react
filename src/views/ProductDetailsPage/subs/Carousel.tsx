@@ -86,7 +86,7 @@ export const Carousel = () => {
 										<div className="absolute inset-0 flex items-center justify-center border-b">
 											<a href={`/products/${product.name}`}>
 												<img
-													src={product.slug}
+													src={`${apiUrl}/images/products/${product.slug}.png`}
 													alt={product.name}
 													className="max-w-full max-h-full object-contain"
 												/>

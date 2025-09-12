@@ -26,8 +26,6 @@ const isItemHidden = (createdAt: Date) => {
 const Card = ({ name, price, slug, brand, createdAt }: CardProps) => {
 	if (isItemHidden(createdAt)) return null;
 
-	const imageSrc = `${apiUrl}/public/images/products/product-${slug}`;
-
 	return (
 		<div className="relative flex flex-col p-1">
 			{isItemNew(createdAt) && (
@@ -36,7 +34,11 @@ const Card = ({ name, price, slug, brand, createdAt }: CardProps) => {
 				</p>
 			)}
 			<a href={`/products/${name}`}>
-				<img src={imageSrc} alt={name} className="w-screen h-[500px] object-cover" />{" "}
+				<img
+					src={`${apiUrl}/images/products/${slug}.png`}
+					alt={name}
+					className="w-screen h-[500px] object-cover"
+				/>
 				{/* Image scaling here is absolute chaos xdd lmao */}
 			</a>
 			<div className="flex flex-col justify-between flex-1 mt-4">
