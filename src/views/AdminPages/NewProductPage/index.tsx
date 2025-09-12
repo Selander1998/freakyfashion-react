@@ -21,17 +21,16 @@ export const AdminNewProductPage = () => {
 		const file = event.target.files?.[0];
 		if (file) {
 			setImageFile(file);
-			// Create preview URL
 			const previewUrl = URL.createObjectURL(file);
 			setImagePreview(previewUrl);
 		}
 	};
 
-	const uploadImage = async (file: File): Promise<string> => {
+	const uploadImage = async (file: File, slug: string): Promise<void> => {
 		const formData = new FormData();
 		formData.append("image", file);
 
-		const response = await fetch(`${apiUrl}/api/uploadImage?type=products`, {
+		const response = await fetch(`${apiUrl}/api/uploadImage?type=products&fileName=${slug}`, {
 			method: "POST",
 			body: formData,
 		});
@@ -40,20 +39,11 @@ export const AdminNewProductPage = () => {
 			const errorData = await response.json();
 			throw new Error(errorData.error || "Failed to upload image");
 		}
-
-		const data = await response.json();
-		return data.imageUrl; // Should return something like "/images/categories/filename.jpg"
 	};
 
 	const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
 		event.preventDefault();
 		setIsUploading(true);
-
-		if (imageFile) {
-			await uploadImage(imageFile);
-		} else {
-			alert("No image file selected");
-		}
 
 		const formData = new FormData(event.target as HTMLFormElement);
 		const productName = formData.get("name");
@@ -75,10 +65,15 @@ export const AdminNewProductPage = () => {
 			brand: formData.get("brand"),
 			sku: formData.get("sku"),
 			price: parseFloat((formData.get("price") as string) || "0"),
+			category: formData.get("category"),
 			createdAt: formData.get("publishingDate"),
 		};
 
 		try {
+			if (!imageFile) {
+				throw new Error("Image upload failed");
+			}
+			await uploadImage(imageFile, slug);
 			const response = await fetch(`${apiUrl}/api/createArticle`, {
 				method: "POST",
 				headers: {
@@ -180,7 +175,10 @@ export const AdminNewProductPage = () => {
 
 						<div className="flex flex-col gap-1">
 							<span>Kategori</span>
-							<select className="border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+							<select
+								name="category"
+								className="w-2/5 border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2"
+								required>
 								<option value="">Välj kategori</option>
 								{categories.map((category: Category) => (
 									<option key={category.id} value={category.name}>

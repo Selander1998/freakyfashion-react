@@ -19,7 +19,7 @@ export const AdminNewCategoryPage = () => {
 		}
 	};
 
-	const uploadImage = async (file: File): Promise<string> => {
+	const uploadImage = async (file: File): Promise<void> => {
 		const formData = new FormData();
 		formData.append("image", file);
 
@@ -32,26 +32,17 @@ export const AdminNewCategoryPage = () => {
 			const errorData = await response.json();
 			throw new Error(errorData.error || "Failed to upload image");
 		}
-
-		const data = await response.json();
-		return data.imageUrl; // Should return something like "/images/categories/filename.jpg"
 	};
 
 	const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
 		event.preventDefault();
 		setIsUploading(true);
 
-		if (imageFile) {
-			await uploadImage(imageFile);
-		} else {
-			alert("No image file selected");
-		}
-
 		const formData = new FormData(event.target as HTMLFormElement);
 		const categoryName = formData.get("name");
+
 		// Create slug from category name using regex i found on stackoverflow
 		// https://stackoverflow.com/questions/1053902/how-to-convert-a-title-to-a-url-slug-in-jquery
-
 		const slug =
 			typeof categoryName === "string"
 				? categoryName
@@ -67,6 +58,8 @@ export const AdminNewCategoryPage = () => {
 		};
 
 		try {
+			if (!imageFile) throw new Error("No image file selected");
+			await uploadImage(imageFile);
 			const response = await fetch(`${apiUrl}/api/createCategory`, {
 				method: "POST",
 				headers: {
