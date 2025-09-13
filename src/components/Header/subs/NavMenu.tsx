@@ -1,15 +1,16 @@
 import { useState, useEffect } from "react";
-
+import { Link } from "react-router-dom";
 interface NavItem {
-	id?: string | number;
-	label?: string;
+	id: string | number;
+	label: string;
+	name: string;
 }
 
 const apiUrl = import.meta.env.VITE_API_URL;
 
 const fetchNavItems = async (): Promise<NavItem[]> => {
 	try {
-		const response = await fetch(`${apiUrl}/api/fetchCategoryLabels`);
+		const response = await fetch(`${apiUrl}/api/fetchAllCategories`);
 		if (!response.ok) {
 			throw new Error("Products not found");
 		}
@@ -66,17 +67,16 @@ export const NavMenu = () => {
 			<ul className="flex flex-col space-y-0.5 sm:flex-row sm:space-x-4 sm:p-3 sm:pl-0">
 				{navItems.map((item, index) => (
 					<li key={item.id || index}>
-						<a
-							href="#"
+						<Link
+							to={`/category/${item.name}`}
 							className="text-black 
     						no-underline 
     						hover:text-gray-700 
     						focus:text-gray-600 
     						transition-colors 
-    						duration-200
-    						ease-in-out">
+    						duration-200">
 							{item.label || `Item ${index + 1}`}
-						</a>
+						</Link>
 					</li>
 				))}
 			</ul>
