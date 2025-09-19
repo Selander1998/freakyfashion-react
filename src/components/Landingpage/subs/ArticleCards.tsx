@@ -1,10 +1,12 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faHeart } from "@fortawesome/free-solid-svg-icons";
 import { useArticles } from "../../../hooks/useArticles";
+import { useFavorites } from "../../../hooks/useFavorites";
 
 const apiUrl = import.meta.env.VITE_API_URL;
 
 type CardProps = {
+	id: number;
 	name: string;
 	price: number;
 	slug: string;
@@ -23,13 +25,22 @@ const isItemHidden = (createdAt: Date) => {
 	return createdAt.getTime() > now.getTime();
 };
 
-const Card = ({ name, price, slug, brand, createdAt }: CardProps) => {
+const Card = ({ id, name, price, slug, brand, createdAt }: CardProps) => {
+	const { toggleFavorite, isFavorited } = useFavorites();
+
 	if (isItemHidden(createdAt)) return null;
+
+	const favorited = isFavorited(id);
+
+	const handleFavoriteClick = (e: React.MouseEvent) => {
+		e.preventDefault();
+		toggleFavorite(id);
+	};
 
 	return (
 		<div className="relative flex flex-col p-1">
 			{isItemNew(createdAt) && (
-				<p className="absolute top-4 left-4 bg-green-400 text-white text-sm px-2 py-1 rounded border-2 border-white">
+				<p className="absolute top-4 left-4 bg-green-400 text-white text-sm px-2 py-1 rounded border-2 border-white z-10">
 					Nyhet
 				</p>
 			)}
@@ -48,9 +59,14 @@ const Card = ({ name, price, slug, brand, createdAt }: CardProps) => {
 				</div>
 				<span className="text-sm text-gray-600 mt-1">{brand}</span>
 			</div>
-			{/*TODO: Implement favorite functionality */}
-			<button className="absolute bottom-22 right-8">
-				<FontAwesomeIcon icon={faHeart} className="text-2xl text-black" />
+			<button
+				className="absolute bottom-22 right-8 z-10 p-2 hover:scale-110 transition-transform"
+				onClick={handleFavoriteClick}
+				aria-label={favorited ? "Remove from favorites" : "Add to favorites"}>
+				<FontAwesomeIcon
+					icon={faHeart}
+					className={`text-2xl ${favorited ? "text-red-500" : "text-black"}`}
+				/>
 			</button>
 		</div>
 	);
@@ -65,6 +81,7 @@ export const ArticleCards = () => {
 				{articles.map((article) => (
 					<Card
 						key={article.id}
+						id={article.id}
 						name={article.name}
 						price={article.price}
 						slug={article.slug}
