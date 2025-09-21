@@ -8,15 +8,19 @@ type CardProps = {
 	id: number;
 	name: string;
 	price: number;
-	imageUrl: string;
+	slug: string;
 	brand: string;
 };
 
-const Card = ({ name, price, imageUrl, brand }: CardProps) => {
+const Card = ({ name, price, slug, brand }: CardProps) => {
 	return (
 		<div className="relative flex flex-col p-1">
 			<a href={`/products/${name}`}>
-				<img src={imageUrl} alt={name} className="w-full h-auto object-cover" />
+				<img
+					src={`${apiUrl}/images/products/${slug}.png`}
+					alt={name}
+					className="w-full h-auto object-cover"
+				/>
 			</a>
 
 			<div className="flex flex-col justify-between flex-1 mt-4">
@@ -85,7 +89,7 @@ export const SearchPage = () => {
 						id={article.id}
 						name={article.name}
 						price={article.price}
-						imageUrl={article.imageUrl}
+						slug={article.slug}
 						brand={article.brand}
 					/>
 				))}

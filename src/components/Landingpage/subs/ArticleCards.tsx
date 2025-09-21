@@ -1,11 +1,15 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faHeart } from "@fortawesome/free-solid-svg-icons";
 import { useArticles } from "../../../hooks/useArticles";
+import { useFavorites } from "../../../hooks/useFavorites";
+
+const apiUrl = import.meta.env.VITE_API_URL;
 
 type CardProps = {
+	id: number;
 	name: string;
 	price: number;
-	imageUrl: string;
+	slug: string;
 	brand: string;
 	createdAt: Date;
 };
@@ -21,21 +25,33 @@ const isItemHidden = (createdAt: Date) => {
 	return createdAt.getTime() > now.getTime();
 };
 
-const Card = ({ name, price, imageUrl, brand, createdAt }: CardProps) => {
+const Card = ({ id, name, price, slug, brand, createdAt }: CardProps) => {
+	const { toggleFavorite, isFavorited } = useFavorites();
+
 	if (isItemHidden(createdAt)) return null;
+
+	const favorited = isFavorited(id);
+
+	const handleFavoriteClick = (e: React.MouseEvent) => {
+		e.preventDefault();
+		toggleFavorite(id);
+	};
 
 	return (
 		<div className="relative flex flex-col p-1">
 			{isItemNew(createdAt) && (
-				<p className="absolute top-4 left-4 bg-green-400 text-white text-sm px-2 py-1 rounded border-2 border-white">
+				<p className="absolute top-4 left-4 bg-green-400 text-white text-sm px-2 py-1 rounded border-2 border-white z-10">
 					Nyhet
 				</p>
 			)}
-
 			<a href={`/products/${name}`}>
-				<img src={imageUrl} alt={name} className="w-full h-auto object-cover" />
+				<img
+					src={`${apiUrl}/images/products/${slug}.png`}
+					alt={name}
+					className="w-screen h-[500px] object-cover"
+				/>
+				{/* Image scaling here is absolute chaos xdd lmao */}
 			</a>
-
 			<div className="flex flex-col justify-between flex-1 mt-4">
 				<div className="flex justify-between items-center">
 					<h3 className="text-sm font-medium">{name}</h3>
@@ -43,9 +59,14 @@ const Card = ({ name, price, imageUrl, brand, createdAt }: CardProps) => {
 				</div>
 				<span className="text-sm text-gray-600 mt-1">{brand}</span>
 			</div>
-
-			<button className="absolute bottom-22 right-8">
-				<FontAwesomeIcon icon={faHeart} className="text-2xl text-black" />
+			<button
+				className="absolute bottom-22 right-8 z-10 p-2 hover:scale-110 transition-transform"
+				onClick={handleFavoriteClick}
+				aria-label={favorited ? "Remove from favorites" : "Add to favorites"}>
+				<FontAwesomeIcon
+					icon={faHeart}
+					className={`text-2xl ${favorited ? "text-red-500" : "text-black"}`}
+				/>
 			</button>
 		</div>
 	);
@@ -60,9 +81,10 @@ export const ArticleCards = () => {
 				{articles.map((article) => (
 					<Card
 						key={article.id}
+						id={article.id}
 						name={article.name}
 						price={article.price}
-						imageUrl={article.imageUrl}
+						slug={article.slug}
 						brand={article.brand}
 						createdAt={new Date(article.createdAt)}
 					/>

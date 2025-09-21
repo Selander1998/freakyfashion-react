@@ -2,10 +2,12 @@ import { faHeart } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useEffect } from "react";
 
+const apiUrl = import.meta.env.VITE_API_URL;
+
 export interface ProductCardProps {
 	article: {
 		name: string;
-		imageUrl: string;
+		slug: string;
 		brand: string;
 		description: string;
 		price: number;
@@ -33,7 +35,11 @@ export const ProductCard = ({ article }: ProductCardProps) => {
 	return (
 		<div className="flex flex-col pt-4 sm:flex-row sm:gap-4">
 			<div className="relative flex flex-col sm:min-w-2/5 lg:min-w-1/2">
-				<img src={article.imageUrl} alt={article.name} className="w-full" />
+				<img
+					src={`${apiUrl}/images/products/${article.slug}.png`}
+					alt={article.name}
+					className="w-full"
+				/>
 				<FontAwesomeIcon icon={faHeart} className="text-3xl absolute right-5 bottom-5" />
 			</div>
 			<div className="flex flex-col gap-3 py-4">
